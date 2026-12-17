@@ -1,0 +1,126 @@
+2026-12-18 01:16:11.392
+Whoopsies! An unhandled exception has occurred.
+
+=== Geode Information ===
+Loader Version: v6.1.0
+Geometry Dash Version: 2.2091
+Platform: Android 17 arm64-v8a (SDK 37)
+Loader Commit: 9189d40
+Bindings Commit: 67bdd1c
+Installed mods: 9
+Failed to load: 0
+
+=== Exception Information ===
+Faulty Module: libc.so
+Instruction Address: 0x7e716d3f90 (libc.so + 0x7af90)
+Exception Code: 0x6 (Abort)
+Crashed thread: Main
+Exception Detail: Program aborted with message: No pending exception expected: java.lang.NoSuchMethodError: no static method "Lcom/customRobTop/BaseRobTopActivity;.setKeyboardInputFlags(I)V"
+  at void com.geode.launcher.utils.GeodeUtils.internalTouchEvent(long, int, int, int, int[], float[], float[]) (r8-map-id-2a8f1fa4bcad32c655642dba19dce779ef8c968103a2fe82af6a5dd556df9102:-2)
+  at void org.cocos2dx.lib.Cocos2dxGLSurfaceView.onTouchEvent$lambda$0(org.cocos2dx.lib.Cocos2dxGLSurfaceView, long, android.view.MotionEvent, int[], float[], float[], int, float, float, double) (r8-map-id-2a8f1fa4bcad32c655642dba19dce779ef8c968103a2fe82af6a5dd556df9102:59)
+  at void org.cocos2dx.lib.Cocos2dxGLSurfaceView.n(org.cocos2dx.lib.Cocos2dxGLSurfaceView, long, android.view.MotionEvent, int[], float[], float[], int, float, float, double) (r8-map-id-2a8f1fa4bcad32c655642dba19dce779ef8c968103a2fe82af6a5dd556df9102:1)
+  at void cu.run() (r8-map-id-2a8f1fa4bcad32c655642dba19dce779ef8c968103a2fe82af6a5dd556df9102:69)
+  at void android.opengl.GLSurfaceView$GLThread.guardedRun() (GLSurfaceView.java:1502)
+  at void android.opengl.GLSurfaceView$GLThread.run() (GLSurfaceView.java:1272)
+
+
+=== Stack trace ===
+- libc.so + 0x7af90 (abort + 0xa0)
+- libart.so + 0x9c0150 (art::Runtime::Abort(char const*) + 0x268)
+- libbase.so + 0x30ce1f5ec (android::base::SetAborter(std::__1::function<void (char const*)>&&)::$_0::__invoke(char const*) + 0x54)
+- libbase.so + 0x30ce1ed4c (android::base::LogMessage::~LogMessage() + 0x220)
+- libart.so + 0x2c9178 (art::Thread::AssertNoPendingException() const + 0x2e8)
+- libart.so + 0x2a89f0 (art::ClassLinker::FindClass(art::Thread*, char const*, unsigned long, art::Handle<art::mirror::ClassLoader>) + 0x48)
+- libart.so + 0x6cff10 (art::JNI<false>::FindClass(_JNIEnv*, char const*) + 0x340)
+- libcocos2dcpp.so + 0xd80ea0
+- libcocos2dcpp.so + 0xd81128 (cocos2d::JniHelper::getStaticMethodInfo(cocos2d::JniMethodInfo_&, char const*, char const*, char const*) + 0x80)
+- libcocos2dcpp.so + 0xd81644 (openKeyboardJNI + 0x38)
+- Geode.android64.so + 0x8e3b4c (geode::TextInput::didAttachWithIME() + 0xfc)
+- libcocos2dcpp.so + 0xda0af4 (cocos2d::CCIMEDispatcher::attachDelegateWithIME(cocos2d::CCIMEDelegate*) + 0xc8)
+- Geode.android64.so + 0x8e56bc (geode::TextInput::ccTouchBegan(cocos2d::CCTouch*, cocos2d::CCEvent*) + 0xc4)
+- Geode.android64.so + 0x6f6980 (bool ZOrderTouchDispatcher::handleSingleTargetedHandlers<cocos2d::CCTargetedTouchHandler>(cocos2d::CCSet*, cocos2d::CCTouch*, cocos2d::CCEvent*, unsigned int, std::__ndk1::vector<(anonymous namespace)::ParentPath<cocos2d::CCTargetedTouchHandler>, std::__ndk1::allocator<(anonymous namespace)::ParentPath<cocos2d::CCTargetedTouchHandler> > > const&) + 0x80)
+- Geode.android64.so + 0x6f5900 (geode::modifier::AsStaticFunction_touches<ZOrderTouchDispatcher, void (ZOrderTouchDispatcher::*)(cocos2d::CCSet*, cocos2d::CCEvent*, unsigned int)>::Impl<void (ZOrderTouchDispatcher::*)(cocos2d::CCSet*, cocos2d::CCEvent*, unsigned int)>::function(ZOrderTouchDispatcher*, cocos2d::CCSet*, cocos2d::CCEvent*, unsigned int) + 0x288)
+- 0x7e7cf5619c [hook handler]
+- libcocos2dcpp.so + 0xdb2310 (cocos2d::CCTouchDispatcher::touchesBegan(cocos2d::CCSet*, cocos2d::CCEvent*) + 0xa4)
+- libcocos2dcpp.so + 0xd7b3c4 (cocos2d::CCEGLViewProtocol::handleTouchesBegin(int, int*, float*, float*, double) + 0x264)
+- Geode.android64.so + 0x957d40 (Java_com_geode_launcher_utils_GeodeUtils_internalTouchEvent + 0x4f8)
+- base.odex + 0x525a50 (art_jni_trampoline + 0xa0)
+- libart.so + 0x764040 (nterp_helper + 0xf30)
+- base.apk + 0x2c2bba (org.cocos2dx.lib.Cocos2dxGLSurfaceView.onTouchEvent$lambda$0 + 0x7a)
+- libart.so + 0x755dec (nterp1_op_invoke_static_range + 0x2c)
+- base.apk + 0x2c25a4 (org.cocos2dx.lib.Cocos2dxGLSurfaceView.n + 0x0)
+- libart.so + 0x755dec (nterp1_op_invoke_static_range + 0x2c)
+- base.apk + 0x11ee0c (cu.run + 0x88)
+- libart.so + 0x763904 (nterp_helper + 0x7f4)
+- framework.jar + 0xeb5bac
+- libart.so + 0x763904 (nterp_helper + 0x7f4)
+- framework.jar + 0xeb62e0
+- libart.so + 0x3342f4 (art_quick_invoke_stub + 0x264)
+- libart.so + 0x2a4308 (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*) + 0xe8)
+- libart.so + 0x51d3ac (art::Thread::CreateCallback(void*) + 0x570)
+- libart.so + 0x51ce28 (art::Thread::CreateCallbackWithUffdGc(void*) + 0xc)
+- libc.so + 0x8f2e4 (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506) + 0xb4)
+- libc.so + 0x7ebd4 (__start_thread + 0x44)
+
+=== Register states ===
+X0: 0x0
+X1: 0x5ba4
+X2: 0x6
+X3: 0x7b9148e830
+X4: 0x6f646277641f666d
+X5: 0x6f646277641f666d
+X6: 0x6f646277641f666d
+X7: 0x7f7f7f7f7f7f7f7f
+X8: 0xf0
+X9: 0x2ff1e455f26bf35
+X10: 0x1
+X11: 0x7e716ed950
+X12: 0x7fffffff
+X13: 0xa0145a8
+X14: 0x243dba68e410
+X15: 0x1a0aaaab
+X16: 0x7e7175c708
+X17: 0x7e71740480
+X18: 0xb400007da84c85d0
+X19: 0x5b62
+X20: 0x5ba4
+X21: 0xffffffff
+X22: 0x7bc5c94000
+X23: 0xfffff9
+X24: 0x5a000000
+X25: 0x7b91490440
+X26: 0x7b9148ec21
+X27: 0x7b9148ec98
+X28: 0x7b9148ec98
+FP: 0x7b9148e8b0
+LR: 0x7e716d3f6c
+SP: 0x7b9148e830
+PC: 0x7e716d3f90
+CPSR: 0x1000
+
+=== Disassembly ===
+   libc.so + 0x7af70: str xzr, [sp, #0x18]
+   libc.so + 0x7af74: str w0, [sp, #0x14]
+   libc.so + 0x7af78: orr x0, xzr, x8, lsl #0
+   libc.so + 0x7af7c: sbfm x1, x20, #0, #31
+   libc.so + 0x7af80: add x3, sp, #0x0, lsl #0
+   libc.so + 0x7af84: movz w2, #0x6, lsl #0
+   libc.so + 0x7af88: movz w8, #0xf0, lsl #0
+   libc.so + 0x7af8c: svc #0x0
+ > libc.so + 0x7af90: tbz x0, #63, #0x10
+   libc.so + 0x7af94: sub w19, wzr, w0, lsl #0
+   libc.so + 0x7af98: bl #0x802c0
+   libc.so + 0x7af9c: str w19, [x0]
+   libc.so + 0x7afa0: movz w0, #0x6, lsl #0
+
+=== Installed Mods ===
+  | [v2.0.0-beta.1] dankmeme.argon
+  | [v1.0.0] dankmeme.async-load-api
+  | [v2.3.1] dankmeme.globed2
+  | [v1.10.2] eclipse.eclipse-menu
+  | [v3.9.1] fleym.nongd
+x | [v6.1.0] geode.loader
+  | [v1.25.1] geode.node-ids
+  | [v1.11.0] geode.texture-loader
+* | [v1.0.0-alpha.2] ninxout.champions
+

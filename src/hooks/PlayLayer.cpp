@@ -108,10 +108,12 @@ void HookPlayLayer::performActionOnPlayer(Action action) {
 
         //13-17 misc
         case PlatformerToggle: {
-            m_player1->m_isPlatformer = !m_player1->m_isPlatformer;
-#ifdef GEODE_IS_MOBILE
-            m_uiLayer->togglePlatformerMode(m_player1->m_isPlatformer);
-#endif
+            m_isPlatformer = !m_isPlatformer;
+            m_player1->m_isPlatformer = m_isPlatformer;
+            m_player2->m_isPlatformer = m_isPlatformer;
+
+            m_uiLayer->togglePlatformerMode(m_isPlatformer);
+            m_uiLayer->m_initialized = true;
             break;
         }
         case ScaleToggle: {

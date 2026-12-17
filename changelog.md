@@ -1,3 +1,5 @@
+## v1.1.1
+- Fix bug stopping player movement from working when toggling to platformer mode on mobile
 ## v1.1.0
 - Support for 2.2091
 ## v1.0.10
