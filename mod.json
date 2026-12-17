@@ -1,5 +1,5 @@
 {
-	"geode": "6.0.0-beta.1",
+	"geode": "6.1.0",
 	"gd": {
 		"win": "2.2091",
 		"android": "2.2091",
@@ -17,7 +17,7 @@
 	"description": "Geometry Dash player editor.",
 	"dependencies": {
 		"geode.node-ids": {
-			"version": "1.24.0-beta.1",
+			"version": "1.25.1",
 			"required": true
 		}
 	},

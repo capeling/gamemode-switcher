@@ -15,7 +15,7 @@ namespace switcher {
                 return;
             }
 
-            auto button = CCMenuItemExt::createSpriteExtraWithFrameName("GJ_editModeBtn_001.png", 0.675f, [=](CCObject*) {
+            auto button = CCMenuItemExt::createSpriteExtraWithFrameName("GJ_editModeBtn_001.png", 0.575f, [=](CCObject*) {
                 switcher::SwitcherPopup::create()->show();
             });
 
