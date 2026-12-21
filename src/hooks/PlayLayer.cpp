@@ -1,6 +1,8 @@
 #include "enums.hpp"
 #include <hooks/PlayLayer.hpp>
 
+#include "ModManager.hpp"
+
 using namespace geode::prelude;
 
 namespace switcher {
@@ -35,12 +37,18 @@ HookPlayLayer* HookPlayLayer::get() {
 }
 
 void HookPlayLayer::performActionsOnPlayer(std::span<Action> actions) {
+    if (!ModManager::get().canUse())
+        return;
+
     for(const auto& action : actions) {
         performActionOnPlayer(action);
     }
 }
 
 void HookPlayLayer::performActionOnPlayer(Action action) {
+    if (!ModManager::get().canUse())
+        return;
+
     auto fields = m_fields.self();
 
     switch(action) {

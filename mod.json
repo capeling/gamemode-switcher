@@ -12,7 +12,7 @@
 		"source": "https://github.com/capeling/gamemode-switcher",
 		"homepage": "https://twitter.com/capelingg"
 	},
-	"version": "v1.1.1",
+	"version": "v1.2.0",
 	"developer": "capeling",
 	"description": "Geometry Dash player editor.",
 	"dependencies": {
@@ -21,6 +21,9 @@
 			"required": true
 		}
 	},
+    "api": {
+        "include": [ "include/*.hpp" ]
+    },
 	"resources": {
 		"spritesheets": {
 			"SwitcherSheet_01": [

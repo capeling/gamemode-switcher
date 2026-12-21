@@ -1,3 +1,5 @@
+## v1.2.0
+- Add API for mods to disable functionality
 ## v1.1.1
 - Fix bug stopping player movement from working when toggling to platformer mode on mobile
 ## v1.1.0
